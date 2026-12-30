@@ -131,7 +131,7 @@ export function DestinationModal({
                   setLabel(e.target.value);
                   if (errors.label) setErrors((prev) => ({ ...prev, label: "" }));
                 }}
-                placeholder="Es. Nodo Primario"
+                placeholder="Es. Server principale"
                 autoFocus
               />
               {errors.label && <span className="field-error">{errors.label}</span>}
@@ -164,7 +164,7 @@ export function DestinationModal({
                   setTargetHost(e.target.value);
                   if (errors.targetHost) setErrors((prev) => ({ ...prev, targetHost: "" }));
                 }}
-                placeholder={`host-a.${group.host}`}
+                placeholder="Es. node1.app.example.com"
               />
               {errors.targetHost ? (
                 <span className="field-error">{errors.targetHost}</span>
@@ -184,7 +184,7 @@ export function DestinationModal({
                 className={`field-input ${errors.description ? "has-error" : ""}`}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Es. Istanza principale di produzione"
+                placeholder="Es. Istanza principale"
               />
               {errors.description && <span className="field-error">{errors.description}</span>}
             </div>

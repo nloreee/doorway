@@ -448,6 +448,11 @@
   transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
 }
 
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: rgba(236, 238, 242, 0.26);
+}
+
 .field-input--mono {
   font-family: var(--font-mono);
   font-size: 0.85rem;

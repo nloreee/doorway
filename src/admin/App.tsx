@@ -561,7 +561,7 @@ export function App() {
                         setHost(e.target.value);
                         if (groupErrors.host) setGroupErrors((p) => ({ ...p, host: "" }));
                       }}
-                      placeholder="service.example.com"
+                      placeholder="Es. app.example.com"
                     />
                     {groupErrors.host ? (
                       <span className="field-error">{groupErrors.host}</span>
@@ -586,7 +586,7 @@ export function App() {
                         setTitle(e.target.value);
                         if (groupErrors.title) setGroupErrors((p) => ({ ...p, title: "" }));
                       }}
-                      placeholder="Es. System Telemetry"
+                      placeholder="Es. Monitoraggio"
                     />
                     {groupErrors.title && <span className="field-error">{groupErrors.title}</span>}
                   </div>
@@ -600,7 +600,7 @@ export function App() {
                       className={`field-textarea ${groupErrors.description ? "has-error" : ""}`}
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
-                      placeholder="Breve testo mostrato sotto il titolo nella pagina selettore"
+                      placeholder="Es. Scegli l'host su cui aprire il servizio"
                     />
                     {groupErrors.description && (
                       <span className="field-error">{groupErrors.description}</span>

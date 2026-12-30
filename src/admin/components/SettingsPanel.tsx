@@ -187,7 +187,7 @@ export function SettingsPanel({ settings, groups, meta, onSave }: SettingsPanelP
                   handleAddDomain();
                 }
               }}
-              placeholder="*.example.com"
+              placeholder="Es. *.example.com"
             />
             <button type="button" className="btn" onClick={handleAddDomain}>
               <Plus size={15} />
@@ -386,7 +386,7 @@ export function SettingsPanel({ settings, groups, meta, onSave }: SettingsPanelP
                     setErrors((p) => ({ ...p, fallbackRedirectUrl: "" }));
                   }
                 }}
-                placeholder="https://example.com"
+                placeholder="Es. https://example.com"
               />
               {errors.fallbackRedirectUrl ? (
                 <span className="field-error">{errors.fallbackRedirectUrl}</span>
