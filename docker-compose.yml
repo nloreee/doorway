@@ -1,11 +1,12 @@
 services:
   doorway:
-    build: .
-    image: doorway:latest
+    image: ${DOORWAY_IMAGE:-ghcr.io/your-org/doorway:latest}
+    # Uncomment to build locally instead of pulling from GHCR:
+    # build: .
     container_name: doorway
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "${PORT:-3000}:3000"
       # Optional: expose admin on a dedicated internal port instead of sharing port 3000
       # - "127.0.0.1:3001:3001"
     environment:
@@ -13,20 +14,29 @@ services:
       PORT: 3000
       DATA_FILE: /app/data/doorway.json
       # Dedicated hostname for /admin (protect this hostname behind your SSO reverse proxy)
-      ADMIN_HOST: admin.example.com
+      ADMIN_HOST: ${ADMIN_HOST:-admin.example.com}
       # Comma-separated allowed domain patterns for selector and destination hostnames
-      ALLOWED_DOMAINS: "*.example.com"
+      ALLOWED_DOMAINS: ${ALLOWED_DOMAINS:-*.example.com}
       # Trust X-Forwarded-Host from your reverse proxy
-      TRUST_PROXY: "true"
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      # Fallback for unmatched Host headers: "not_found", "group", or "redirect"
+      FALLBACK_MODE: ${FALLBACK_MODE:-not_found}
+      FALLBACK_REDIRECT_URL: ${FALLBACK_REDIRECT_URL:-}
       # Lightweight cached reachability probes (never blocks selector page load)
-      PROBE_ENABLED: "true"
-      PROBE_TIMEOUT_MS: 1500
-      PROBE_CACHE_TTL_MS: 30000
+      PROBE_ENABLED: ${PROBE_ENABLED:-true}
+      PROBE_TIMEOUT_MS: ${PROBE_TIMEOUT_MS:-1500}
+      PROBE_CACHE_TTL_MS: ${PROBE_CACHE_TTL_MS:-30000}
       # Set to "true" only if your target hostnames resolve to LAN/private IPs via split-horizon DNS
-      PROBE_ALLOW_PRIVATE_IPS: "false"
+      PROBE_ALLOW_PRIVATE_IPS: ${PROBE_ALLOW_PRIVATE_IPS:-false}
       # Default UI locale for selector pages ("it" or "en")
-      DEFAULT_LOCALE: it
+      DEFAULT_LOCALE: ${DEFAULT_LOCALE:-it}
       # Set to "true" on first run to load generic example.com sample groups
-      SEED_DEMO: "false"
+      SEED_DEMO: ${SEED_DEMO:-false}
     volumes:
       - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

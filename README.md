@@ -36,12 +36,12 @@ cd doorway
 mkdir -p data
 ```
 
-2. Review `docker-compose.yml` and set your `ADMIN_HOST` and `ALLOWED_DOMAINS`:
+2. Review `docker-compose.yml` (or create a `.env` from `.env.example`) and set `DOORWAY_IMAGE`, `ADMIN_HOST`, and `ALLOWED_DOMAINS`:
 
 ```yaml
 services:
   doorway:
-    build: .
+    image: ghcr.io/your-org/doorway:latest
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -50,6 +50,7 @@ services:
       ADMIN_HOST: admin.example.com
       ALLOWED_DOMAINS: "*.example.com"
       TRUST_PROXY: "true"
+      FALLBACK_MODE: not_found
     volumes:
       - ./data:/app/data
 ```
@@ -57,7 +58,7 @@ services:
 3. Start the container:
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 4. Point your reverse proxy:
