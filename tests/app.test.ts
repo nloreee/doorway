@@ -109,6 +109,8 @@ describe("public selector host resolution", () => {
     // No automatic redirect
     expect(html.toLowerCase()).not.toContain("http-equiv=\"refresh\"");
     expect(html).not.toContain("window.location");
+    // Same-origin credentials must be sent so SSO-protected selectors can query /api/public/status
+    expect(html).toContain("credentials: 'same-origin'");
   });
 
   it("resolves selector group from X-Forwarded-Host behind reverse proxy", async () => {

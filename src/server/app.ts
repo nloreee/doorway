@@ -197,10 +197,12 @@ export function createApp(deps: AppDependencies): Hono {
       return c.json({ error: "Not found" }, 404);
     }
 
+    const forceRefresh = c.req.query("refresh") === "1";
     const statuses = await prober.checkDestinations(enabledDests, {
       enabled: settings.probeEnabled,
       timeoutMs: settings.probeTimeoutMs,
       cacheTtlMs: settings.probeCacheTtlMs,
+      forceRefresh,
     });
 
     c.header("Cache-Control", "no-store");

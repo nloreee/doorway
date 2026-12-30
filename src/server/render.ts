@@ -143,9 +143,15 @@ export function renderSelectorPage(
   }
   function loadStatus(force){
     var url = '/api/public/status' + (force ? '?refresh=1' : '');
-    fetch(url, { credentials: 'omit', cache: 'no-store' })
-      .then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(data){ if (data && data.statuses) applyStatuses(data.statuses); })
+    fetch(url, { credentials: 'same-origin', cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+      .then(function(data){
+        if (data && data.statuses) {
+          applyStatuses(data.statuses);
+        } else {
+          throw new Error('Invalid response');
+        }
+      })
       .catch(function(){
         document.querySelectorAll('.status-pill[data-status="checking"]').forEach(function(el){
           el.setAttribute('data-status', 'unknown');

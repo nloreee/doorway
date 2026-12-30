@@ -16,6 +16,7 @@ export interface ProberOptions {
 interface CacheEntry {
   status: ProbeStatus;
   checkedAt: string;
+  checkedAtMs: number;
   expiresAt: number;
 }
 
@@ -90,7 +91,7 @@ export class DestinationProber {
 
   async checkDestinations(
     destinations: Destination[],
-    settings: { enabled: boolean; timeoutMs: number; cacheTtlMs: number },
+    settings: { enabled: boolean; timeoutMs: number; cacheTtlMs: number; forceRefresh?: boolean },
   ): Promise<DestinationStatus[]> {
     return Promise.all(
       destinations.map(async (dest): Promise<DestinationStatus> => {
@@ -102,6 +103,7 @@ export class DestinationProber {
           dest.targetHost,
           settings.timeoutMs,
           settings.cacheTtlMs,
+          Boolean(settings.forceRefresh),
         );
         return {
           id: dest.id,
@@ -117,11 +119,15 @@ export class DestinationProber {
     hostname: string,
     timeoutMs: number,
     cacheTtlMs: number,
+    forceRefresh: boolean,
   ): Promise<CacheEntry> {
     const now = Date.now();
     const cached = this.cache.get(url);
+    const minRefreshCooldownMs = 5000;
     if (cached && cached.expiresAt > now) {
-      return cached;
+      if (!forceRefresh || now - cached.checkedAtMs < minRefreshCooldownMs) {
+        return cached;
+      }
     }
 
     const existing = this.inflight.get(url);
@@ -148,10 +154,12 @@ export class DestinationProber {
       if (!this.allowPrivateIps) {
         const ips = await this.lookup(hostname);
         if (ips.length === 0 || ips.some(isPrivateOrBlockedIp)) {
+          const now = Date.now();
           const entry: CacheEntry = {
             status: "unknown",
-            checkedAt: new Date().toISOString(),
-            expiresAt: Date.now() + cacheTtlMs,
+            checkedAt: new Date(now).toISOString(),
+            checkedAtMs: now,
+            expiresAt: now + cacheTtlMs,
           };
           this.cache.set(url, entry);
           return entry;
@@ -173,10 +181,12 @@ export class DestinationProber {
       status = "offline";
     }
 
+    const now = Date.now();
     const entry: CacheEntry = {
       status,
-      checkedAt: new Date().toISOString(),
-      expiresAt: Date.now() + cacheTtlMs,
+      checkedAt: new Date(now).toISOString(),
+      checkedAtMs: now,
+      expiresAt: now + cacheTtlMs,
     };
     this.cache.set(url, entry);
     return entry;
