@@ -1,0 +1,32 @@
+services:
+  doorway:
+    build: .
+    image: doorway:latest
+    container_name: doorway
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+      # Optional: expose admin on a dedicated internal port instead of sharing port 3000
+      # - "127.0.0.1:3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATA_FILE: /app/data/doorway.json
+      # Dedicated hostname for /admin (protect this hostname behind your SSO reverse proxy)
+      ADMIN_HOST: admin.example.com
+      # Comma-separated allowed domain patterns for selector and destination hostnames
+      ALLOWED_DOMAINS: "*.example.com"
+      # Trust X-Forwarded-Host from your reverse proxy
+      TRUST_PROXY: "true"
+      # Lightweight cached reachability probes (never blocks selector page load)
+      PROBE_ENABLED: "true"
+      PROBE_TIMEOUT_MS: 1500
+      PROBE_CACHE_TTL_MS: 30000
+      # Set to "true" only if your target hostnames resolve to LAN/private IPs via split-horizon DNS
+      PROBE_ALLOW_PRIVATE_IPS: "false"
+      # Default UI locale for selector pages ("it" or "en")
+      DEFAULT_LOCALE: it
+      # Set to "true" on first run to load generic example.com sample groups
+      SEED_DEMO: "false"
+    volumes:
+      - ./data:/app/data
