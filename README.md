@@ -91,11 +91,15 @@ docker compose up -d
 
 ## Security Model for Admin Access
 
-Doorway intentionally avoids implementing a duplicate username/password login system. Instead, it provides two layers of isolation designed for self-hosters running an SSO reverse proxy:
+> [!IMPORTANT]
+> **Doorway has no built-in authentication for the admin panel.** Anyone who can reach `ADMIN_HOST` (or `ADMIN_PORT`) can view and modify all selector groups and settings. **Never expose the admin host or port directly to the public internet** — always place it behind an SSO reverse proxy (e.g. Authelia, Authentik, Pangolin, Cloudflare Access) or restrict it to a private network/VPN.
+
+Instead of duplicating a username/password login system, Doorway provides isolation controls designed for reverse-proxy SSO setups:
 
 1. **Host isolation (`ADMIN_HOST`):** `/admin` and `/api/admin/*` respond **only** when the request matches `ADMIN_HOST`. Any request to `/admin` on a selector subdomain (e.g. `metrics.example.com/admin`) returns a clean `404`.
 2. **Optional port isolation (`ADMIN_PORT`):** Bind admin to a separate internal port (e.g. `3001`) so public reverse-proxy upstreams pointing to `:3000` physically cannot reach admin endpoints.
-3. **Fail-closed in production:** When `NODE_ENV=production` and neither `ADMIN_HOST` nor `ADMIN_PORT` is configured, admin endpoints return `403`.
+3. **Optional proxy header check (`ADMIN_REQUIRE_PROXY_HEADER=true`):** Rejects admin requests with `401` unless a non-empty identity header from `ADMIN_TRUSTED_HEADERS` is forwarded by your SSO proxy.
+4. **Fail-closed in production:** When `NODE_ENV=production` and neither `ADMIN_HOST` nor `ADMIN_PORT` is configured, admin endpoints return `403`.
 
 ## Local Development
 
