@@ -20,6 +20,7 @@ export interface RuntimeConfig {
   defaultLocale: Locale;
   defaultFallbackMode: FallbackMode;
   defaultFallbackRedirectUrl: string;
+  defaultAutoRedirectSingle: boolean;
   probeAllowPrivateIps: boolean;
   seedDemo: boolean;
 }
@@ -90,6 +91,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): RuntimeConfig 
     defaultLocale,
     defaultFallbackMode,
     defaultFallbackRedirectUrl,
+    defaultAutoRedirectSingle: parseBool(env.AUTO_REDIRECT_SINGLE, true),
     probeAllowPrivateIps: parseBool(env.PROBE_ALLOW_PRIVATE_IPS, false),
     seedDemo: parseBool(env.SEED_DEMO, false),
   };

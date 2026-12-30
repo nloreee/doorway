@@ -61,6 +61,7 @@ export interface AppSettings {
   fallbackMode: FallbackMode;
   fallbackGroupId: string | null;
   fallbackRedirectUrl: string;
+  autoRedirectSingle: boolean;
 }
 
 export interface DoorwayData {

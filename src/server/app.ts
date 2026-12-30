@@ -434,26 +434,40 @@ export function createApp(deps: AppDependencies): Hono {
 
       if (settings.fallbackMode === "group" && settings.fallbackGroupId) {
         const fallbackGroup = store.getGroupById(settings.fallbackGroupId);
-        if (
-          fallbackGroup &&
-          fallbackGroup.enabled &&
-          fallbackGroup.destinations.some((d) => d.enabled)
-        ) {
-          return c.html(
-            renderSelectorPage(fallbackGroup, {
-              locale: settings.locale,
-              probeEnabled: settings.probeEnabled,
-            }),
-          );
+        if (fallbackGroup && fallbackGroup.enabled) {
+          const fbActive = sortDestinations(fallbackGroup.destinations).filter((d) => d.enabled);
+          if (fbActive.length === 1 && settings.autoRedirectSingle) {
+            const only = fbActive[0]!;
+            if (only.targetHost !== reqHost) {
+              c.header("Cache-Control", "no-store");
+              return c.redirect(`${only.protocol}://${only.targetHost}`, 302);
+            }
+          }
+          if (fbActive.length > 0) {
+            return c.html(
+              renderSelectorPage(fallbackGroup, {
+                locale: settings.locale,
+                probeEnabled: settings.probeEnabled,
+              }),
+            );
+          }
         }
       }
 
       return c.html(renderNotFoundPage("unknown-host", reqHost, settings.locale), 404);
     }
 
-    const activeDestinations = group.destinations.filter((d) => d.enabled);
+    const activeDestinations = sortDestinations(group.destinations).filter((d) => d.enabled);
     if (activeDestinations.length === 0) {
       return c.html(renderNotFoundPage("empty-group", reqHost, settings.locale), 404);
+    }
+
+    if (activeDestinations.length === 1 && settings.autoRedirectSingle) {
+      const only = activeDestinations[0]!;
+      if (only.targetHost !== reqHost) {
+        c.header("Cache-Control", "no-store");
+        return c.redirect(`${only.protocol}://${only.targetHost}`, 302);
+      }
     }
 
     return c.html(

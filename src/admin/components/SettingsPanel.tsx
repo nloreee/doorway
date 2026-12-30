@@ -30,6 +30,9 @@ export function SettingsPanel({ settings, groups, meta, onSave }: SettingsPanelP
   const [fallbackRedirectUrl, setFallbackRedirectUrl] = useState<string>(
     settings.fallbackRedirectUrl ?? "",
   );
+  const [autoRedirectSingle, setAutoRedirectSingle] = useState<boolean>(
+    settings.autoRedirectSingle,
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
@@ -63,6 +66,7 @@ export function SettingsPanel({ settings, groups, meta, onSave }: SettingsPanelP
       fallbackMode,
       fallbackGroupId: fallbackMode === "group" ? fallbackGroupId || null : null,
       fallbackRedirectUrl: fallbackRedirectUrl.trim(),
+      autoRedirectSingle,
     };
 
     const validation = validateSettingsInput(patch, groups);
@@ -278,6 +282,29 @@ export function SettingsPanel({ settings, groups, meta, onSave }: SettingsPanelP
               <option value="it">Italiano</option>
               <option value="en">English</option>
             </select>
+          </div>
+
+          <div className="form-field form-field--full">
+            <div className="switch-row">
+              <div>
+                <div style={{ fontSize: "0.88rem", fontWeight: 500 }}>
+                  Redirect automatico con una sola destinazione attiva
+                </div>
+                <div className="field-hint">
+                  Se un gruppo ha una sola destinazione abilitata, reindirizza subito (HTTP 302)
+                  senza mostrare la pagina di scelta.
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={autoRedirectSingle}
+                className="switch-btn"
+                onClick={() => setAutoRedirectSingle((v) => !v)}
+              >
+                <span className="switch-thumb" />
+              </button>
+            </div>
           </div>
 
           <div className="form-field form-field--full" style={{ marginTop: 8 }}>

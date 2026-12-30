@@ -19,6 +19,8 @@ services:
       ALLOWED_DOMAINS: ${ALLOWED_DOMAINS:-*.example.com}
       # Trust X-Forwarded-Host from your reverse proxy
       TRUST_PROXY: ${TRUST_PROXY:-true}
+      # Automatically redirect (HTTP 302) when a group has only 1 enabled destination
+      AUTO_REDIRECT_SINGLE: ${AUTO_REDIRECT_SINGLE:-true}
       # Fallback for unmatched Host headers: "not_found", "group", or "redirect"
       FALLBACK_MODE: ${FALLBACK_MODE:-not_found}
       FALLBACK_REDIRECT_URL: ${FALLBACK_REDIRECT_URL:-}

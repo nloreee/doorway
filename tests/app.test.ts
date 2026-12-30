@@ -38,6 +38,7 @@ async function createTestHarness(options?: {
     defaultLocale: "it",
     defaultFallbackMode: "not_found",
     defaultFallbackRedirectUrl: "",
+    defaultAutoRedirectSingle: true,
     probeAllowPrivateIps: false,
     seedDemo: options?.seedDemo ?? true,
     ...options?.configOverrides,
@@ -55,6 +56,7 @@ async function createTestHarness(options?: {
       fallbackMode: config.defaultFallbackMode,
       fallbackGroupId: null,
       fallbackRedirectUrl: config.defaultFallbackRedirectUrl,
+      autoRedirectSingle: config.defaultAutoRedirectSingle,
     },
   });
   await store.init();
@@ -277,7 +279,19 @@ describe("admin CRUD, validation, persistence & access isolation", () => {
     );
     expect(disableRes.status).toBe(200);
 
-    // Verify public page shows ONLY beta, hides disabled alpha
+    // With autoRedirectSingle enabled (default), having only 1 enabled destination redirects directly
+    const redirectRes = await app.request("http://portal.example.com/", {
+      headers: { Host: "portal.example.com" },
+    });
+    expect(redirectRes.status).toBe(302);
+    expect(redirectRes.headers.get("location")).toBe("https://beta.portal.example.com");
+
+    // When autoRedirectSingle is disabled, public page renders ONLY beta and hides disabled alpha
+    await app.request("http://admin.example.com/api/admin/settings", {
+      method: "PUT",
+      headers: adminHeaders,
+      body: JSON.stringify({ autoRedirectSingle: false }),
+    });
     const publicRes = await app.request("http://portal.example.com/", {
       headers: { Host: "portal.example.com" },
     });
@@ -298,6 +312,7 @@ describe("admin CRUD, validation, persistence & access isolation", () => {
         fallbackMode: "not_found",
         fallbackGroupId: null,
         fallbackRedirectUrl: "",
+        autoRedirectSingle: true,
       },
     });
     await reloadedStore.init();

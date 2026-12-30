@@ -104,6 +104,10 @@ export class DoorwayStore {
         typeof raw.settings?.fallbackRedirectUrl === "string"
           ? raw.settings.fallbackRedirectUrl.trim()
           : this.defaultSettings.fallbackRedirectUrl,
+      autoRedirectSingle:
+        typeof raw.settings?.autoRedirectSingle === "boolean"
+          ? raw.settings.autoRedirectSingle
+          : this.defaultSettings.autoRedirectSingle,
     };
 
     const groups: SelectorGroup[] = Array.isArray(raw.groups)
@@ -218,6 +222,9 @@ export class DoorwayStore {
         : {}),
       ...(patch.fallbackRedirectUrl !== undefined
         ? { fallbackRedirectUrl: String(patch.fallbackRedirectUrl).trim() }
+        : {}),
+      ...(patch.autoRedirectSingle !== undefined
+        ? { autoRedirectSingle: Boolean(patch.autoRedirectSingle) }
         : {}),
     };
 

@@ -19,6 +19,7 @@ async function main(): Promise<void> {
       fallbackMode: config.defaultFallbackMode,
       fallbackGroupId: null,
       fallbackRedirectUrl: config.defaultFallbackRedirectUrl,
+      autoRedirectSingle: config.defaultAutoRedirectSingle,
     },
   });
 

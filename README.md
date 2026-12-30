@@ -84,6 +84,7 @@ docker compose up -d
 | `PROBE_CACHE_TTL_MS` | `30000` | Cache TTL for probe results in milliseconds (`5000`–`300000`). |
 | `PROBE_ALLOW_PRIVATE_IPS` | `false` | Blocks probing loopback/private IPs by default (SSRF protection). Set `true` only for split-horizon LAN DNS. |
 | `DEFAULT_LOCALE` | `it` | Selector page language (`it` or `en`). |
+| `AUTO_REDIRECT_SINGLE` | `true` | Automatically redirects (`HTTP 302`) when a group has only one enabled destination (toggleable in Admin Settings). |
 | `FALLBACK_MODE` | `not_found` | Behavior when no group matches the incoming `Host` header: `not_found`, `group`, or `redirect` (editable in Admin Settings). |
 | `FALLBACK_REDIRECT_URL` | *(empty)* | Target URL when `FALLBACK_MODE=redirect` (e.g. `https://example.com`). |
 | `SEED_DEMO` | `false` | Seeds generic `*.example.com` sample groups on first startup if `DATA_FILE` does not exist. |
