@@ -155,6 +155,15 @@ export function createApp(deps: AppDependencies): Hono {
   // Healthcheck endpoint
   app.get("/health", (c) => c.json({ status: "ok" }));
 
+  // Self-hosted SVG favicon
+  app.get("/favicon.svg", async (c) => {
+    const res = await serveStaticFile(publicDir, "favicon.svg", "public, max-age=86400");
+    if (res) return res;
+    return c.text("Not found", 404);
+  });
+
+  app.get("/favicon.ico", (c) => c.redirect("/favicon.svg", 301));
+
   // Shared static assets (CSS tokens, selector CSS, self-hosted WOFF2 fonts)
   app.get("/assets/*", async (c) => {
     const rel = c.req.path.replace(/^\/assets\//, "");

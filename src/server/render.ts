@@ -187,6 +187,7 @@ export function renderSelectorPage(
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <title>${escapeHtml(group.title)} — ${escapeHtml(group.host)}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/styles/tokens.css">
   <link rel="stylesheet" href="/assets/styles/selector.css">
   <style>
@@ -249,6 +250,7 @@ export function renderNotFoundPage(
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <title>404 — ${escapeHtml(title)}</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/styles/tokens.css">
   <link rel="stylesheet" href="/assets/styles/selector.css">
 </head>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14171f"/>
+      <stop offset="100%" stop-color="#060709"/>
+    </linearGradient>
+    <linearGradient id="door" x1="32" y1="14" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5b9bff"/>
+      <stop offset="100%" stop-color="#2f6feb"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#242934" stroke-width="2"/>
+  <!-- Architectural doorway frame -->
+  <path d="M18 50V26c0-7.732 6.268-14 14-14s14 6.268 14 14v24" stroke="#eef1f6" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round"/>
+  <!-- Inner portal light -->
+  <path d="M24 50V27a8 8 0 0 1 16 0v23" fill="#5b9bff" fill-opacity="0.14" stroke="url(#door)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Threshold line -->
+  <line x1="15" y1="50" x2="49" y2="50" stroke="#eef1f6" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+  <!-- Portal directional node -->
+  <circle cx="32" cy="34" r="3" fill="#5b9bff"/>
+</svg>
